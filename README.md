@@ -6,6 +6,17 @@ An Android XML + ViewBinding application starter with DI-agnostic core libraries
 
 Use Python 3.12+, Android Studio with JDK 21, and Android SDK API 37. The checked-in Gradle wrapper/catalog select the build toolchain; minimum Android API remains 24.
 
+## Quick Start
+
+From the root of a fresh clone, verify and build the sample app before rebranding:
+
+```bash
+./gradlew check
+./gradlew :app:assembleDebug
+```
+
+Run `:app` in Android Studio. To start your own app instead, follow [Initialize](#initialize).
+
 ## Initialize
 
 Clone the template into a new app directory, then preview and initialize:
@@ -28,6 +39,15 @@ Use [Verification](docs/VERIFICATION.md) for focused/project gates, Python tooli
 ## Run
 
 Run `:app` on an Android emulator or device. Regenerate a baseline profile after adding your own journeys. Add product features using [the feature guide](docs/FEATURE_TEMPLATE.md).
+
+## What CI checks
+
+[GitHub Actions](.github/workflows/check.yml) runs tooling tests, the initializer smoke check,
+Gradle verification, and core release assembly on PRs and branch pushes. PRs run the quick
+publication check; non-PR runs use the release publication gate.
+
+The default initializer smoke checks renaming without a native build. Enable `initializer_build` in a manual run to build and check the renamed project.
+Baseline Profile generation runs on the weekly schedule or manually, not on a normal PR or push.
 
 ## Further reading
 
