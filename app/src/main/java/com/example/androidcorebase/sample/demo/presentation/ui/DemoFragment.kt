@@ -4,11 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import com.example.androidcorebase.R
 import com.example.androidcorebase.databinding.FragmentDemoBinding
 import com.example.androidcorebase.sample.demo.domain.model.DemoWeather
 import com.example.androidcorebase.sample.demo.presentation.state.DemoUiEvent
+import com.example.androidcorebase.sample.demo.presentation.state.DemoUiState
 import com.example.androidcorebase.sample.demo.presentation.state.DemoWeatherError
 import com.example.androidcorebase.sample.demo.presentation.state.DemoWeatherState
 import com.example.androidcorebase.sample.demo.presentation.state.PendingDemoMessage
@@ -46,8 +48,14 @@ class DemoFragment : BaseFragment<FragmentDemoBinding>() {
 
     private fun observeState() {
         viewModel.state.collectOnStarted { state ->
-            binding.tvCount.text = getString(R.string.demo_count_format, state.count)
-            binding.tvWeather.text = state.weather.toDisplayText()
+            binding.tvCount.text =
+                if (state.counterReady) {
+                    getString(R.string.demo_count_format, state.count)
+                } else {
+                    getString(R.string.demo_counter_loading)
+                }
+            binding.btnIncrement.isEnabled = state.counterReady
+            renderWeather(state)
 
             val pending = state.pendingMessages.firstOrNull()
             if (pending != null && pending.id != lastShownMessageId) {
@@ -55,6 +63,26 @@ class DemoFragment : BaseFragment<FragmentDemoBinding>() {
                 showPendingMessage(pending)
             }
         }
+    }
+
+    private fun renderWeather(state: DemoUiState) {
+        val weather = state.weather
+        val priorWeather = state.previousWeather
+        val status =
+            when {
+                priorWeather == null -> null
+                weather is DemoWeatherState.Loading -> getString(R.string.demo_weather_loading)
+                weather is DemoWeatherState.Error ->
+                    getString(R.string.demo_weather_showing_previous, weather.reason.toDisplayText())
+                else -> null
+            }
+        binding.tvWeather.text = priorWeather?.toDisplayText() ?: weather.toDisplayText()
+        binding.tvWeatherStatus.text = status
+        binding.tvWeatherStatus.isVisible = status != null
+        binding.btnRefreshWeather.isEnabled = weather !is DemoWeatherState.Loading
+        binding.btnRefreshWeather.setText(
+            if (weather is DemoWeatherState.Error) R.string.demo_weather_retry else R.string.demo_weather_refresh,
+        )
     }
 
     private fun showPendingMessage(message: PendingDemoMessage) {
