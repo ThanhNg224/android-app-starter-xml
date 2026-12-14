@@ -56,6 +56,8 @@
     <string name="design_system_micro_sample">Micro sample</string>
     <string name="design_system_primary_button">Primary</string>
     <string name="design_system_outlined_button">Outlined</string>
+    <string name="design_system_primary_confirmation">Primary button pressed</string>
+    <string name="design_system_outlined_confirmation">Outlined button pressed</string>
     <string name="design_system_shadow_card_text">This card is a ShadowLayout.</string>
     <string name="design_system_switch_label">Themed switch</string>
     <string name="design_system_compose_interop_headline">Compose interop</string>
