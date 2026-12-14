@@ -46,8 +46,7 @@ class DemoViewModel
         init {
             viewModelScope.launch {
                 val initialCount = observeDemoCount().first()
-                mutableState.update { it.copy(count = initialCount) }
-                isInitialCountLoaded = true
+                mutableState.update { it.copy(count = initialCount, counterReady = true) }
                 observeDemoCount().drop(1).collect { count -> mutableState.update { it.copy(count = count) } }
             }
             refreshWeather()
@@ -131,11 +130,18 @@ class DemoViewModel
         }
 
         private fun refreshWeather() {
-            viewModelScope.launch {
-                mutableState.update { it.copy(weather = DemoWeatherState.Loading) }
-                val result = fetchDemoWeather()
-                mutableState.update { it.copy(weather = result.toWeatherState()) }
-            }
+            if (weatherRefreshJob?.isActive == true) return
+            weatherRefreshJob =
+                viewModelScope.launch {
+                    mutableState.update { it.copy(weather = DemoWeatherState.Loading) }
+                    val weather = fetchDemoWeather().toWeatherState()
+                    mutableState.update {
+                        it.copy(
+                            weather = weather,
+                            previousWeather = (weather as? DemoWeatherState.Success)?.weather ?: it.previousWeather,
+                        )
+                    }
+                }
         }
 
         private fun WeatherResult.toWeatherState(): DemoWeatherState =
