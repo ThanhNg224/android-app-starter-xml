@@ -21,7 +21,9 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -248,7 +250,9 @@ class DemoViewModelTest {
 
             viewModel.state.test {
                 // The initial DataStore read hasn't resolved yet, so state is still the default.
-                assertEquals(0, awaitItem().count)
+                val initial = awaitItem()
+                assertEquals(0, initial.count)
+                assertFalse(initial.counterReady)
 
                 viewModel.onEvent(DemoUiEvent.IncrementClicked)
                 // Must be a no-op: no state change, and definitely no save of a value computed
@@ -258,7 +262,9 @@ class DemoViewModelTest {
 
                 // The persisted value finally loads.
                 repository.releaseInitialLoad()
-                assertEquals(5, awaitItem().count)
+                val loaded = awaitItem()
+                assertEquals(5, loaded.count)
+                assertTrue(loaded.counterReady)
 
                 // A subsequent increment now behaves normally.
                 viewModel.onEvent(DemoUiEvent.IncrementClicked)
@@ -295,6 +301,37 @@ class DemoViewModelTest {
                 repository.releaseWeatherFetch()
                 assertEquals(DemoWeatherState.Error(DemoWeatherError.NO_CONNECTION), awaitItem().weather)
             }
+        }
+
+    @Test
+    fun `refresh blocks duplicate requests and retains the last successful weather on failure`() =
+        runTest {
+            val replies =
+                listOf(
+                    CompletableDeferred<WeatherResult>(),
+                    CompletableDeferred<WeatherResult>(),
+                )
+            var fetchCount = 0
+            val repository =
+                object : DemoRepository by FakeDemoRepository() {
+                    override suspend fun fetchWeather(): WeatherResult = replies[fetchCount++].await()
+                }
+            val viewModel = createViewModel(repository)
+
+            viewModel.onEvent(DemoUiEvent.RefreshWeatherClicked)
+            assertEquals(1, fetchCount)
+            replies[0].complete(WeatherResult.Success(DEMO_WEATHER))
+            assertEquals(DemoWeatherState.Success(DEMO_WEATHER), viewModel.state.value.weather)
+
+            viewModel.onEvent(DemoUiEvent.RefreshWeatherClicked)
+            viewModel.onEvent(DemoUiEvent.RefreshWeatherClicked)
+            assertEquals(2, fetchCount)
+            assertEquals(DemoWeatherState.Loading, viewModel.state.value.weather)
+            assertEquals(DEMO_WEATHER, viewModel.state.value.previousWeather)
+
+            replies[1].complete(WeatherResult.Failure(WeatherError.Network(Throwable("network down"))))
+            assertEquals(DemoWeatherState.Error(DemoWeatherError.NO_CONNECTION), viewModel.state.value.weather)
+            assertEquals(DEMO_WEATHER, viewModel.state.value.previousWeather)
         }
 
     private companion object {
