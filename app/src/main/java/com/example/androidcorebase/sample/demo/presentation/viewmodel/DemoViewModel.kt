@@ -18,6 +18,7 @@ import com.example.androidcorebase.sample.demo.presentation.state.DemoWeatherSta
 import com.example.androidcorebase.sample.demo.presentation.state.PendingDemoMessage
 import com.thanhng224.androidcorebase.core.ui.text.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,7 +38,7 @@ class DemoViewModel
         private val saveDemoCount: SaveDemoCountUseCase,
         private val fetchDemoWeather: FetchDemoWeatherUseCase,
     ) : ViewModel() {
-        private var isInitialCountLoaded = false
+        private var weatherRefreshJob: Job? = null
         private val nextMessageId = AtomicLong(0)
         private val mutableState = MutableStateFlow(DemoUiState())
         val state: StateFlow<DemoUiState> = mutableState.asStateFlow()
@@ -45,8 +46,7 @@ class DemoViewModel
         init {
             viewModelScope.launch {
                 val initialCount = observeDemoCount().first()
-                mutableState.update { it.copy(count = initialCount) }
-                isInitialCountLoaded = true
+                mutableState.update { it.copy(count = initialCount, counterReady = true) }
                 observeDemoCount().drop(1).collect { count -> mutableState.update { it.copy(count = count) } }
             }
             refreshWeather()
@@ -96,7 +96,7 @@ class DemoViewModel
         }
 
         private fun onIncrementClicked() {
-            if (!isInitialCountLoaded) return
+            if (!mutableState.value.counterReady) return
             val result = incrementCounter(mutableState.value.count)
             mutableState.update { it.copy(count = result.count) }
             viewModelScope.launch { saveDemoCount(result.count) }
@@ -130,11 +130,18 @@ class DemoViewModel
         }
 
         private fun refreshWeather() {
-            viewModelScope.launch {
-                mutableState.update { it.copy(weather = DemoWeatherState.Loading) }
-                val result = fetchDemoWeather()
-                mutableState.update { it.copy(weather = result.toWeatherState()) }
-            }
+            if (weatherRefreshJob?.isActive == true) return
+            weatherRefreshJob =
+                viewModelScope.launch {
+                    mutableState.update { it.copy(weather = DemoWeatherState.Loading) }
+                    val weather = fetchDemoWeather().toWeatherState()
+                    mutableState.update {
+                        it.copy(
+                            weather = weather,
+                            previousWeather = (weather as? DemoWeatherState.Success)?.weather ?: it.previousWeather,
+                        )
+                    }
+                }
         }
 
         private fun WeatherResult.toWeatherState(): DemoWeatherState =

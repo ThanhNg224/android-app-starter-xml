@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.navOptions
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupWithNavController
@@ -51,7 +52,7 @@ class MainActivity : BaseBindingActivity<ActivityAppshellMainBinding>() {
         binding.topAppBar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.actionSettings -> {
-                    navController.navigate(R.id.settingsFragment)
+                    navController.navigate(R.id.settingsFragment, null, navOptions { launchSingleTop = true })
                     true
                 }
 
