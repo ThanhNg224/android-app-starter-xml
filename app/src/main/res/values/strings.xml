@@ -23,6 +23,9 @@
     <string name="demo_title">Demo</string>
     <string name="demo_increment">Increment</string>
     <string name="demo_counter_title">Persistent counter</string>
+    <string name="demo_counter_loading">Loading counter…</string>
+    <string name="demo_weather_retry">Retry weather</string>
+    <string name="demo_weather_showing_previous">%1$s. Showing the last weather report.</string>
     <string name="demo_count_format">%1$d</string>
     <string name="demo_weather_title">Live weather · Ho Chi Minh City</string>
     <string name="demo_weather_loading">Loading live weather…</string>
