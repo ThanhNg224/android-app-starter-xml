@@ -56,8 +56,11 @@
 
         <!-- FrameButton #1: primary filled -->
         <com.thanhng224.androidcorebase.core.ui.components.FrameButton
+            android:id="@+id/btnPrimaryDemo"
+            android:contentDescription="@string/design_system_primary_button"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/core_size_48"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/core_size_48"
             android:layout_marginTop="@dimen/core_space_16"
             app:coreButtonBackgroundColor="@color/core_color_primary"
             app:coreButtonCornerRadius="@dimen/core_radius_8"
@@ -67,6 +70,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:paddingHorizontal="@dimen/core_space_12"
+                android:paddingVertical="@dimen/core_space_8"
                 android:text="@string/design_system_primary_button"
                 android:textColor="@color/core_color_on_primary" />
 
@@ -74,8 +81,11 @@
 
         <!-- FrameButton #2: outlined -->
         <com.thanhng224.androidcorebase.core.ui.components.FrameButton
+            android:id="@+id/btnOutlinedDemo"
+            android:contentDescription="@string/design_system_outlined_button"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/core_size_48"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/core_size_48"
             android:layout_marginTop="@dimen/core_space_12"
             app:coreButtonBackgroundColor="@color/core_color_surface"
             app:coreButtonCornerRadius="@dimen/core_radius_8"
@@ -87,6 +97,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:paddingHorizontal="@dimen/core_space_12"
+                android:paddingVertical="@dimen/core_space_8"
                 android:text="@string/design_system_outlined_button"
                 android:textColor="@color/core_color_primary" />
 
@@ -123,8 +137,10 @@
         <!-- FrameButton #3: triggers StyledSnackbar -->
         <com.thanhng224.androidcorebase.core.ui.components.FrameButton
             android:id="@+id/btnShowSnackbar"
+            android:contentDescription="@string/design_system_show_snackbar"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/core_size_48"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/core_size_48"
             android:layout_marginTop="@dimen/core_space_16"
             app:coreButtonBackgroundColor="@color/core_color_primary"
             app:coreButtonCornerRadius="@dimen/core_radius_8"
@@ -134,6 +150,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:paddingHorizontal="@dimen/core_space_12"
+                android:paddingVertical="@dimen/core_space_8"
                 android:text="@string/design_system_show_snackbar"
                 android:textColor="@color/core_color_on_primary" />
 
@@ -151,32 +171,30 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/core_space_8"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
             <Button
                 android:id="@+id/btnShowLoading"
                 style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:minHeight="@dimen/core_size_48"
                 android:text="@string/design_system_loading_button" />
 
             <Button
                 android:id="@+id/btnShowSuccess"
                 style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/core_space_8"
-                android:layout_weight="1"
+                android:minHeight="@dimen/core_size_48"
                 android:text="@string/design_system_success_button" />
 
             <Button
                 android:id="@+id/btnShowError"
                 style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/core_space_8"
-                android:layout_weight="1"
+                android:minHeight="@dimen/core_size_48"
                 android:text="@string/design_system_error_button" />
 
         </LinearLayout>
@@ -196,6 +214,7 @@
 
             <TextView
                 android:id="@+id/tvDemoResult"
+                android:accessibilityLiveRegion="polite"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
