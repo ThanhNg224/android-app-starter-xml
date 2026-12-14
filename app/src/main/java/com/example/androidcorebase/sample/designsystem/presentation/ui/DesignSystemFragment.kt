@@ -38,6 +38,12 @@ class DesignSystemFragment : BaseFragment<FragmentDesignSystemBinding>() {
         view: View,
         savedInstanceState: Bundle?,
     ) {
+        binding.btnPrimaryDemo.setOnClickListener {
+            StyledSnackbar.show(binding.root, getString(R.string.design_system_primary_confirmation))
+        }
+        binding.btnOutlinedDemo.setOnClickListener {
+            StyledSnackbar.show(binding.root, getString(R.string.design_system_outlined_confirmation))
+        }
         binding.btnShowSnackbar.setOnClickListener {
             StyledSnackbar.show(binding.root, getString(R.string.design_system_snackbar_message))
         }
