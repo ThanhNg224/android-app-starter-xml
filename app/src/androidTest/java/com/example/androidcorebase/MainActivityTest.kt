@@ -1,8 +1,13 @@
 package com.example.androidcorebase
 
+import android.view.View
+import androidx.core.widget.NestedScrollView
 import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isSelected
 import androidx.test.espresso.matcher.ViewMatchers.withId
@@ -39,9 +44,28 @@ class MainActivityTest {
     }
 
     @Test
-    fun settingsAction_opensSettingsScreen() {
+    fun demoCounterAction_isReachableByScrolling() {
+        onView(withId(R.id.demoFragment)).perform(click())
+        activityRule.scenario.onActivity { activity ->
+            activity.findViewById<NestedScrollView>(R.id.demoScrollView).fullScroll(View.FOCUS_DOWN)
+        }
+        onView(withId(R.id.btnIncrement)).check(matches(isCompletelyDisplayed()))
+    }
+
+    @Test
+    fun uiKitExample_hasObservableFeedback() {
+        onView(withId(R.id.designSystemFragment)).perform(click())
+        onView(withId(R.id.btnPrimaryDemo)).perform(scrollTo(), click())
+        onView(withText(R.string.design_system_primary_confirmation)).check(matches(isDisplayed()))
+    }
+
+    @Test
+    fun settingsAction_doesNotStackDuplicates() {
         onView(withId(R.id.actionSettings)).perform(click())
 
         onView(withText(R.string.settings_personalization_section)).check(matches(isDisplayed()))
+        onView(withId(R.id.actionSettings)).perform(click())
+        pressBack()
+        onView(withId(R.id.homeFragment)).check(matches(isSelected()))
     }
 }
