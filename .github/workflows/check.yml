@@ -101,16 +101,17 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
-          target: google_apis
+          # These UI tests do not use Google Play services.
+          target: default
           arch: x86_64
           profile: pixel_6
           disable-animations: true
           script: |
-            ./gradlew :app:connectedDebugAndroidTest --stacktrace
+            ./gradlew :app:connectedDebugAndroidTest --stacktrace || { status=$?; echo "::group::Emulator focus diagnostics"; adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mObscuringWindow|mShowingLockscreen' || true; adb shell dumpsys power | grep -E 'mWakefulness=|Display Power:' || true; adb logcat -b crash -d -t 80 || true; echo "::endgroup::"; exit "$status"; }
             adb shell wm size 720x1280
             adb shell wm density 360
             adb shell settings put system font_scale 2.0
-            ./gradlew :app:connectedDebugAndroidTest --stacktrace -Pandroid.testInstrumentationRunnerArguments.class=com.example.androidcorebase.MainActivityTest#demoCounterAction_isReachableByScrolling
+            ./gradlew :app:connectedDebugAndroidTest --stacktrace -Pandroid.testInstrumentationRunnerArguments.class=com.example.androidcorebase.MainActivityTest#demoCounterAction_isReachableByScrolling || { status=$?; echo "::group::Emulator focus diagnostics"; adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mObscuringWindow|mShowingLockscreen' || true; adb shell dumpsys power | grep -E 'mWakefulness=|Display Power:' || true; adb logcat -b crash -d -t 80 || true; echo "::endgroup::"; exit "$status"; }
 
       - name: Upload UI test reports
         if: always()
