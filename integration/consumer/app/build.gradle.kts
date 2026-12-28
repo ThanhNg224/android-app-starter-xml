@@ -18,13 +18,14 @@ android {
     namespace = "consumer.app"
     // Prove the standalone artifact still works on 37.0; only Compose mode needs 37.1.
     compileSdk {
-        version = if (includeCompose) {
-            release(37) {
-                minorApiLevel = 1
+        version =
+            if (includeCompose) {
+                release(37) {
+                    minorApiLevel = 1
+                }
+            } else {
+                release(37)
             }
-        } else {
-            release(37)
-        }
     }
 
     defaultConfig {
