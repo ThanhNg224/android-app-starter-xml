@@ -4,7 +4,7 @@ An Android XML + ViewBinding application starter with DI-agnostic core libraries
 
 ## Prerequisites
 
-Use Python 3.12+, Android Studio with JDK 21, and Android SDK API 37. The checked-in Gradle wrapper/catalog select the build toolchain; minimum Android API remains 24.
+Use Python 3.12+, Android Studio with JDK 21, and Android SDK API 37.1 (`platforms;android-37.1`). The checked-in Gradle wrapper/catalog select the build toolchain; minimum Android API remains 24.
 
 ## Quick Start
 

@@ -8,6 +8,13 @@ plugins {
 android {
     namespace = "com.thanhng224.androidcorebase.core.compose"
 
+    // Compose 1.13.1 requires API 37.1; keep the standalone :core convention at 37.0.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
+
     buildFeatures {
         compose = true
     }

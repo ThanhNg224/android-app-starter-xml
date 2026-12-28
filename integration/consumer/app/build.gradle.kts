@@ -16,7 +16,16 @@ val androidCoreBaseVersion =
 
 android {
     namespace = "consumer.app"
-    compileSdk = 37
+    // Prove the standalone artifact still works on 37.0; only Compose mode needs 37.1.
+    compileSdk {
+        version = if (includeCompose) {
+            release(37) {
+                minorApiLevel = 1
+            }
+        } else {
+            release(37)
+        }
+    }
 
     defaultConfig {
         applicationId = "consumer.app"

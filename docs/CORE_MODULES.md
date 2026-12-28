@@ -154,6 +154,10 @@ replaced (see `docs/MIGRATION_V1_TO_V2.md`).
 Optional Compose interop, published as `AndroidCoreBase-ui-compose`. `api(project(":core"))`; depends
 on the Compose BOM, `androidx.compose.ui`, `androidx.compose.material3`.
 
+As of the 2026.12.00 Compose BOM, apps consuming the optional Compose artifact need `compileSdk` API
+37.1 (or newer). The standalone `:core` artifact keeps its verified API 37.0 compile floor. Neither
+setting changes the minimum runtime SDK (24).
+
 - `AndroidCoreBaseTheme` (`@Composable` function) — wraps content in a Compose `MaterialTheme` whose `ColorScheme` is read from the same `core_color_*` resources `:core`'s XML theme uses, so both stay in sync from one edit.
 - `ComposeView.setThemedContent(content)` — the interop entry point for embedding a themed `ComposeView` in an XML layout, disposing on `ViewTreeLifecycleOwner` destruction.
 - `BaseComposeActivity` (abstract) — wraps an abstract `@Composable Content()` in `AndroidCoreBaseTheme` via `setContent`. Has no `binding.root` to pad, so a Compose screen applies insets itself inside `Content()`.
@@ -183,7 +187,8 @@ Not a `:core` module and not included in the root `settings.gradle.kts`. A stand
 `scripts/verify-publication.sh` builds twice (`-PincludeCompose=false` and `=true`) against a
 throwaway Maven repository the script publishes `:core`/`:core:ui-compose` to, proving both artifacts
 resolve and build (including minified `--release` R8) with nothing but that repository plus
-Google/Maven Central — no `mavenLocal()`, no project substitution.
+Google/Maven Central — no `mavenLocal()`, no project substitution. The standalone mode compiles
+against API 37.0; the Compose mode compiles against API 37.1.
 
 ## `src/testFixtures` (published test doubles, not `core/`)
 
