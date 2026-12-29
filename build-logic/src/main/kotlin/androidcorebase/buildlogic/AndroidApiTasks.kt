@@ -80,7 +80,9 @@ fun Project.registerApiTasks(
                 val committedText = committed.readText().trimEnd() + "\n"
                 val generatedText = generated.readText().trimEnd() + "\n"
                 if (committed.readText() != committedText || committedText != generatedText) {
-                    logger.lifecycle("METALAVA_GENERATED_BEGIN $apiFileName\n$generatedText" + "\nMETALAVA_GENERATED_END $apiFileName")
+                    logger.lifecycle("METALAVA_GENERATED_BEGIN $apiFileName")
+                    logger.lifecycle(generatedText)
+                    logger.lifecycle("METALAVA_GENERATED_END $apiFileName")
                     throw GradleException(
                         "Public API differs from the committed api/$apiFileName. " +
                             "Run apiDump, review the diff, and commit it if intended.",
