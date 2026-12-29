@@ -133,6 +133,26 @@ package com.thanhng224.androidcorebase.core.navigation {
     method @KotlinOnly public static inline <reified T> ErrorType intentExtraNullable(String key);
   }
 
+  @BytecodeOnly @kotlin.PublishedApi internal final class FragmentArgumentDelegate<T> {
+    ctor public FragmentArgumentDelegate(String key, Class<T> clazz, optional T? defaultValue);
+    method public T getValue(Fragment thisRef, kotlin.reflect.KProperty<? extends java.lang.Object?> property);
+  }
+
+  @BytecodeOnly @kotlin.PublishedApi internal final class FragmentArgumentNullableDelegate<T> {
+    ctor public FragmentArgumentNullableDelegate(String key, Class<T> clazz);
+    method public T? getValue(Fragment thisRef, kotlin.reflect.KProperty<? extends java.lang.Object?> property);
+  }
+
+  @BytecodeOnly @kotlin.PublishedApi internal final class IntentExtraDelegate<T> {
+    ctor public IntentExtraDelegate(String key, Class<T> clazz, optional T? defaultValue);
+    method public T getValue(android.app.Activity thisRef, kotlin.reflect.KProperty<? extends java.lang.Object?> property);
+  }
+
+  @BytecodeOnly @kotlin.PublishedApi internal final class IntentExtraNullableDelegate<T> {
+    ctor public IntentExtraNullableDelegate(String key, Class<T> clazz);
+    method public T? getValue(android.app.Activity thisRef, kotlin.reflect.KProperty<? extends java.lang.Object?> property);
+  }
+
 }
 
 package com.thanhng224.androidcorebase.core.network {
